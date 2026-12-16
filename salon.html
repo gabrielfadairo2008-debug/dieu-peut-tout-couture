@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace salon - Dieu peut tout couture</title>
+  <meta name="description" content="Agenda du salon Dieu peut tout couture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="stitch s1"></span>
+    <span class="stitch s2"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Accueil Dieu peut tout couture">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+            <circle cx="32" cy="32" r="26.5" stroke="#C8A96A" stroke-width="0.7" opacity="0.45"/>
+            <path d="M32 12.5c0 1.8 0 3 0 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M26 18.5 32 15.8l6 2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 15.8V22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M25 30.5c0-4.8 3.1-8.5 7-8.5s7 3.7 7 8.5l4.2 15.5H20.8L25 30.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M28.2 30.2c1.1 1.8 2.4 2.7 3.8 2.7s2.7-.9 3.8-2.7" stroke="#C8A96A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M23.5 38.5h17" stroke="#C8A96A" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+            <path d="M20.8 46h22.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M44.2 21.5l.8 2 .2.1 1.8.7-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="#C8A96A"/>
+            <path d="M18.8 39l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55.55-1.35Z" fill="#C8A96A" opacity=".85"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <span class="brand-script">Dieu peut tout</span>
+          <span class="brand-tag">COUTURE</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html#reserver">Réserver</a>
+        <a href="index.html#mes-rdv">Mes rendez-vous</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-admin" href="salon.html" aria-current="page">Espace salon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Espace salon</p>
+        <h1>Agenda des rendez-vous</h1>
+        <p>Consultez les réservations du jour, vérifiez les créneaux et annulez un rendez-vous si nécessaire.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="adminDate">
+            </label>
+            <label class="field">
+              <span>Afficher</span>
+              <select id="adminFilter">
+                <option value="active">Rendez-vous confirmés</option>
+                <option value="all">Tous (confirmés + annulés)</option>
+                <option value="cancelled">Annulés uniquement</option>
+              </select>
+            </label>
+          </div>
+          <div class="admin-stats">
+            <div class="stat-pill">
+              <span class="stat-pill-label">Confirmés</span>
+              <span class="stat-pill-value" id="statConfirmed">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill-label">Annulés</span>
+              <span class="stat-pill-value" id="statCancelled">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill-label">Créneaux libres</span>
+              <span class="stat-pill-value" id="statFree">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agenda-card card-surface">
+          <div class="agenda-head">
+            <h2>Planning du jour</h2>
+            <p class="agenda-date-label" id="agendaDateLabel"></p>
+          </div>
+          <div class="table-wrap">
+            <table class="agenda-table">
+              <thead>
+                <tr>
+                  <th>Heure</th>
+                  <th>Client</th>
+                  <th>Téléphone</th>
+                  <th>Prestation</th>
+                  <th>Pour</th>
+                  <th>Statut</th>
+                  <th>Code</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="agendaBody">
+                <!-- Rendu par salon.js -->
+              </tbody>
+            </table>
+          </div>
+          <div id="agendaEmpty" class="admin-empty" hidden>Aucun rendez-vous pour ce filtre.</div>
+        </div>
+
+        <p class="admin-footer-note">
+          <strong>Note (version 1) :</strong> cet espace est une vue locale (les données sont stockées sur cet appareil/navigateur).
+          Pour une version partagée entre plusieurs téléphones/appareils, il faudra connecter l'application à un serveur (base de données en ligne).
+          L'accès peut aussi être protégé par un mot de passe dans une version suivante.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name"><span class="brand-script">Dieu peut tout</span> <span class="footer-tag">COUTURE</span></p>
+        <p class="footer-sub">Atelier de couture sur mesure — Porto-Novo</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#reserver">Réserver</a>
+        <a href="index.html#mes-rdv">Mes rendez-vous</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="footerYear"></span> Dieu peut tout couture. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="salon.js"></script>
+</body>
+</html>

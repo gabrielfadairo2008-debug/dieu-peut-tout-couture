@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dieu peut tout couture - Lancer l'application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .launcher { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+    .launcher-card { max-width: 620px; width: 100%; padding: 48px 36px; text-align: center; }
+    .launcher-card h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 48px; line-height: 1.1; color: #2E2323; margin-bottom: 16px; font-weight: 600; }
+    .launcher-card p { color: #6A5F5C; font-size: 16px; line-height: 1.8; margin-bottom: 30px; }
+    .launcher-links { display: flex; flex-direction: column; gap: 14px; max-width: 360px; margin: 0 auto; }
+    .launcher-links .btn { width: 100%; }
+    .launcher-note { margin-top: 26px; font-size: 13px; color: #8A807C; line-height: 1.7; }
+    .logo-demo { margin: 0 auto 24px; width: 76px; height: 76px; border: 1px solid #E8DCCE; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #7A2E3A; background: #FBF7F2; }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"><span class="stitch s1"></span><span class="stitch s2"></span></div>
+  <main class="launcher">
+    <div class="card-surface launcher-card">
+      <div class="logo-demo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+          <circle cx="32" cy="32" r="26.5" stroke="#C8A96A" stroke-width="0.7" opacity="0.45"/>
+          <path d="M32 12.5c0 1.8 0 3 0 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M26 18.5 32 15.8l6 2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 15.8V22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M25 30.5c0-4.8 3.1-8.5 7-8.5s7 3.7 7 8.5l4.2 15.5H20.8L25 30.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M28.2 30.2c1.1 1.8 2.4 2.7 3.8 2.7s2.7-.9 3.8-2.7" stroke="#C8A96A" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M23.5 38.5h17" stroke="#C8A96A" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/>
+          <path d="M20.8 46h22.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M44.2 21.5l.8 2 .2.1 1.8.7-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="#C8A96A"/>
+          <path d="M18.8 39l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55.55-1.35Z" fill="#C8A96A" opacity=".85"/>
+        </svg>
+      </div>
+      <p class="eyebrow" style="justify-content:center">Atelier de couture à Porto-Novo</p>
+      <h1>Dieu peut tout <span class="accent">couture</span></h1>
+      <p>Bienvenue dans l'application de rendez-vous. Choisissez l'espace souhaité pour commencer.</p>
+      <div class="launcher-links">
+        <a class="btn btn-primary" href="index.html">Espace client — Réserver</a>
+        <a class="btn btn-secondary" href="salon.html">Espace salon — Agenda</a>
+      </div>
+      <p class="launcher-note">Version 1 locale : les données sont enregistrées dans le navigateur utilisé.</p>
+    </div>
+  </main>
+</body>
+</html>

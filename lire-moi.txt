@@ -1,0 +1,68 @@
+DIEU PEUT TOUT COUTURE - Application de rendez-vous (Version 1)
+==============================================================
+
+Fichiers créés dans ce dossier :
+- index.html : site client (accueil, services, réservation, recherche/annulation, contact)
+- salon.html : espace salon (agenda du jour)
+- styles.css : design complet (bordeaux / doré / crème)
+- app.js : logique de réservation, créneaux, annulation, confirmation WhatsApp
+- salon.js : logique de l'agenda salon
+
+COMMENT OUVRIR
+==============
+Double-cliquez sur index.html pour ouvrir le site dans votre navigateur.
+Pour l'espace salon, double-cliquez sur salon.html.
+Les deux pages peuvent aussi être mises en ligne sur un hébergement web.
+
+Important : cette version 1 utilise le stockage local du navigateur (localStorage).
+Les rendez-vous créés sur un appareil ne sont pas automatiquement visibles sur un autre
+appareil. Il faudra une base de données en ligne pour une version multi-appareils.
+
+Si vous ouvrez les fichiers directement depuis Windows (double-clic, adresse file://),
+selon le navigateur les données peuvent ne pas être partagées entre index.html et salon.html.
+Pour être sûr que l'espace salon voie les réservations, hébergez les fichiers sur un serveur
+local ou en ligne (les deux pages auront alors la même adresse de base).
+
+PARAMÈTRES MODIFIABLES
+======================
+Ouvrez app.js et modifiez le bloc CONFIG en haut du fichier :
+- phones.mainTel / phones.whatsapp : indicatif +229 (Bénin) déjà appliqué
+- opening.days : jours d'ouverture (1=lundi ... 6=samedi)
+- opening.startHour / endHour : 10 à 20
+- opening.breakStart / breakEnd : mettez "13:00" et "14:00" si vous voulez une pause
+- slotIntervalMinutes : 30 (créneaux proposés toutes les 30 min)
+- serviceDurationMinutes : 150 (2h30)
+- bufferMinutes : 15 (délai entre deux rendez-vous)
+- maxParallelAppointments : 2 (plusieurs clients en parallèle, à ajuster)
+- minAdvanceMinutes : 0 (réservation le jour même autorisée)
+- maxAdvanceDays : 60
+
+CHOIX FAITS POUR LA VERSION 1 (à modifier ensuite)
+=================================================
+- Confirmation automatique de la réservation.
+- Pas de compte client : le client reçoit un code (ex. DPT-2026-ABCD) à conserver.
+- Annulation par le client possible via numéro de téléphone + code.
+- Pas de modification directe : le client annule puis réserve un nouveau créneau.
+- Agenda salon : jour par jour, avec filtres confirmés / annulés.
+- Prestations proposées : Confection femme, Confection enfant, Retouche & ajustement, Prise de mesures.
+- "Femme / Enfant" demandé à la réservation.
+- Pas encore de notifications SMS/WhatsApp automatiques : un bouton permet d'envoyer la confirmation sur WhatsApp.
+- Pas encore de mot de passe pour l'espace salon.
+
+POUR ALLER PLUS LOIN (À VALIDER AVEC VOUS)
+=========================================
+1. Adresse : Porto-Novo, 50 Villas, Chez Maman Jemi, juste après l’école privée Excellence Plus, en allant au fond. Au niveau du cocotier, portail gris (confirmée).
+2. Indicatif téléphone : +229 (Bénin) — confirmé.
+3. Prix à afficher ou non.
+4. Nombre exact de clients en parallèle (2 par défaut).
+5. Pause déjeuner (à activer dans CONFIG si besoin).
+6. Envoi automatique des confirmations/rappels (nécessite un serveur + service SMS/WhatsApp).
+7. Base de données en ligne pour partager les rendez-vous entre plusieurs appareils.
+8. Mot de passe pour l'espace salon.
+
+STYLE ET LOGO
+=============
+Logovectoriel intégré dans l'en-tête (aiguille + fil formant une robe / monogramme).
+Palette : bordeaux profond #7A2E3A, doré sable #C8A96A, crème #FBF7F2, brun foncé #3B2F2F.
+Typographie : Cormorant Garamond (titres élégants) + Nunito (texte lisible).
+Slogan proposé : "L'élégance sur mesure pour femmes et enfants".
